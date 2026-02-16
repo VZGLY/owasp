@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - supersecuremvc</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/supersecuremvc.styles.css" asp-append-version="true"/>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">supersecuremvc</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf1" asp-action="Index">Ctf1</a>
+                    </li>
+                    @* Check if the following flag is in the cookie "ctf1" with this value : flag{c0nnect1ng_t0_4_p0stgr3s_d4tab4s3} *@
+                    @* @if (Context.Request.Cookies.ContainsKey("ctf1") && Context.Request.Cookies["ctf1"] == "flag{DkKx8p4tPwBcVgLZrmeAfCFHJdTQ2G6M}") *@
+                    @* { *@
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Ctf2" asp-action="Index">Ctf2</a>
+                        </li>
+                    @* } *@
+                    @* @if (Context.Request.Cookies.ContainsKey("ctf2") && Context.Request.Cookies["ctf2"] == "flag{NmrHnvM24pBVfhutqCsE5RKJyx3SwD7d}") *@
+                    @* { *@
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf3" asp-action="Index">Ctf3</a>
+                    </li>
+                    @* } *@
+                    @* @if (Context.Request.Cookies.ContainsKey("ctf3") && Context.Request.Cookies["ctf3"] == "flag{YcDmBqsx2dzVHXy6jCP8L7b9uGtwW3n4}") *@
+                    @* { *@
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf4" asp-action="Index">Ctf4</a>
+                    </li>
+                    @* } *@
+                    @* @if (Context.Request.Cookies.ContainsKey("ctf4") && Context.Request.Cookies["ctf4"] == "flag{RVXhe2HafGrtcEqAymJN7P8LC9KU6xpn}") *@
+                    @* { *@
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf5" asp-action="Index">Ctf5</a>
+                    </li>
+                    @* } *@
+                    @* @if (Context.Request.Cookies.ContainsKey("ctf5") && Context.Request.Cookies["ctf5"] == "flag{YcDmBqsx2dzVHXy6jCP8L7b9uGtwW3n4}") *@
+                    @* { *@
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf6" asp-action="Index">Ctf6</a>
+                    </li>
+                    @* } *@
+                    @* @if (Context.Request.Cookies.ContainsKey("ctf6") && Context.Request.Cookies["ctf6"] == "flag{EpCNJjc5f3bRY8nykLuU9adPegQtWVws}") *@
+                    @* { *@
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf7" asp-action="Index">Ctf7</a>
+                    </li>
+                    @* } *@
+                    @* @if (Context.Request.Cookies.ContainsKey("ctf7") && Context.Request.Cookies["ctf7"] == "flag{YcDmBqsx2dzVHXy6jCP8L7b9uGtwW3n4}") *@
+                    @* { *@
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf8" asp-action="Index">Ctf8</a>
+                    </li>
+                    @* } *@
+                    @* @if (Context.Request.Cookies.ContainsKey("ctf8") && Context.Request.Cookies["ctf8"] == "flag{mxX9U3bjqC8BygQ7uKca2AWJNG4tnRZ6}") *@
+                    @* { *@
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf9" asp-action="Index">Ctf9</a>
+                    </li>
+                    @* } *@
+                    @* @if (Context.Request.Cookies.ContainsKey("ctf9") && Context.Request.Cookies["ctf9"] == "flag{mxX9U3bjqC8BygQ7uKca2AWJNG4tnRZ6}") *@
+                    @* { *@
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf10" asp-action="Index">Ctf10</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf11" asp-action="Index">Ctf11</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf12" asp-action="Index">Ctf12</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf13" asp-action="Index">Ctf13</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf14" asp-action="Index">Ctf14</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf15" asp-action="Index">Ctf15</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="Index">Ctf16</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf17" asp-action="Index">Ctf17</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Ctf18" asp-action="Index">Ctf18</a>
+                    </li>
+                    @* } *@
+                    @* <li class="nav-item"> *@
+                    @*     <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a> *@
+                    @* </li> *@
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+<div class="container">
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="border-top footer text-muted">
+    <div class="container">
+        &copy; 2024 - supersecuremvc - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </div>
+</footer>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

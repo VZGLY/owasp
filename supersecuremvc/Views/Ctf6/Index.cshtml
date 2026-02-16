@@ -1,0 +1,43 @@
+@model CommandModel
+@{
+    ViewData["Title"] = "CTF 6";
+}
+
+<div class="text-center">
+    <h1 class="display-4">CTF 6</h1>
+
+    <p class="lead">Cette partie est strictement réservée à l'admin.</p>
+
+    <form asp-action="Index" asp-controller="Ctf6" method="post">
+        <div>
+            <div>
+                <label asp-for="Username"></label>
+                <input asp-for="Username"/>
+                <span asp-validation-for="Username"></span>
+            </div>
+            <div>
+                <label asp-for="Password"></label>
+                <input asp-for="Password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+
+    <p>Si vous ne vous rappelez plus du nom de votre compte vous pouvez vérifier s'il existe ici.</p>
+    <form asp-action="CommandIndex" asp-controller="Ctf6" method="post">
+        <div>
+            <div>
+                <label asp-for="Command"></label>
+                <input asp-for="Command"/>
+                <span asp-validation-for="Command"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+    <p>@ViewBag.Output</p>
+</div>

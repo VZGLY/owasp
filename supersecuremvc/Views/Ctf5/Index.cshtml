@@ -1,0 +1,28 @@
+@model UserLoginModel
+@{
+    ViewData["Title"] = "CTF 5";
+}
+
+<div class="text-center">
+    <h1 class="display-4">CTF 5</h1>
+
+    <p class="lead">J'ai toujours le même mots de passe mais vous ne trouverez pas mon header secret !!!</p>
+
+    <form asp-action="Index" asp-controller="Ctf5" method="post">
+        <div>
+            <div>
+                <label asp-for="Username"></label>
+                <input asp-for="Username"/>
+                <span asp-validation-for="Username"></span>
+            </div>
+            <div>
+                <label asp-for="Password"></label>
+                <input asp-for="Password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+</div>

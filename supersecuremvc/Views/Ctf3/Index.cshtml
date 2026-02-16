@@ -1,0 +1,28 @@
+@model UserLoginModel
+@{
+    ViewData["Title"] = "CTF 3";
+}
+
+<div class="text-center">
+    <h1 class="display-4">CTF 3</h1>
+
+    <p class="lead">J'ai peut être pas changé mon mot de passe, mais vous ne savez plus y accèder !!!</p>
+
+    <form asp-action="Index" asp-controller="Ctf3" method="post">
+        <div>
+            <div>
+                <label asp-for="Username"></label>
+                <input asp-for="Username"/>
+                <span asp-validation-for="Username"></span>
+            </div>
+            <div>
+                <label asp-for="Password"></label>
+                <input asp-for="Password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+</div>

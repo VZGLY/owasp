@@ -1,0 +1,43 @@
+@model Ctf1ViewModel
+@{
+    ViewData["Title"] = "Super Secure Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">CTF 7</h1>
+
+    @if (Model.IsAdmin)
+    {
+        <p class="lead">C'est bon d'être en sécurité, vous êtes admin et vous avez les bons headers!</p>
+        <p>Si le prochain exercice n'apparait pas vérifiez que le flag suivant est dans les cookies : @Model.Flag</p>
+    } else
+    {
+        <p>You shall not pass !! I am a servant of the Secret Fire, wielder of the flame of Anor. You cannot pass. <br/>
+            The dark fire will not avail you, IP of Udûn. Go back to the Shadow! You cannot pass. </p>
+    }
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Username</th>
+            @if (Model.IsAdmin)
+            {
+                <th>Password</th>
+            }
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>@user.Id</td>
+                <td>@user.Username</td>
+                @if (Model.IsAdmin)
+                {
+                    <td>@user.Password</td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

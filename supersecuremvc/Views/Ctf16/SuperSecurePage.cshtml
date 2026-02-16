@@ -1,0 +1,64 @@
+@model Ctf1ViewModel
+@{
+    ViewData["Title"] = "Super Secure Page";
+}
+
+<div class="text-center">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    @* @if (Model.Id == 0) *@
+                    @* { *@
+                    @* <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="CreateAccount">CreateAccount</a></li> *@
+                    @* <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="Index">Login</a></li> *@
+                    @* } *@
+                    @* @if (Model.Id != 0) *@
+                    @* { *@
+                    @* } *@
+                    <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="ContactMe">ContactMe</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="Profile">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="SuperSecurePage">SuperSecurePage</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="Logout">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <h1 class="display-4">Super Secured Page</h1>
+    <!-- N'oubliez pas que vous avez votre site /Ctf16/HackerDotCom pour vous aider à résoudre les challenges -->
+
+    @if (Model.IsAdmin)
+    {
+        <p class="lead">C'est bon d'être en sécurité, vous êtes admin et vous avez les bons headers!</p>
+        <p>Si le prochain exercice n'apparait pas vérifiez que le flag suivant est dans les cookies : @Model.Flag</p>
+    } else
+    {
+        <p>Voilà les plus gros secrets de mon site ! (Non enfait vous n'aurez rien !) </p>
+    }
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Username</th>
+            @if (Model.IsAdmin)
+            {
+                <th>Password</th>
+            }
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>@user.Id</td>
+                <td>@user.Username</td>
+                @if (Model.IsAdmin)
+                {
+                    <td>*******************</td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

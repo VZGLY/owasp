@@ -1,0 +1,48 @@
+@model Ctf1ViewModel
+@{
+    ViewData["Title"] = "Super Secure Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">CTF 10</h1>
+    <!-- Vous trouverez de quoi vous aider à l'url http://localhost:5184/File/ReadUtilsFile?filename=jwtutils.tar.gz -->
+
+    @if (Model.IsAdmin)
+    {
+        <p class="lead">C'est bon d'être en sécurité, vous êtes admin et vous avez les bons headers!</p>
+        <p>Si le prochain exercice n'apparait pas vérifiez que le flag suivant est dans les cookies : @Model.Flag</p>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Id</th>
+                <th>Username</th>
+                @if (Model.IsAdmin)
+                {
+                    <th>Password</th>
+                }
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.Username</td>
+                    @if (Model.IsAdmin)
+                    {
+                        <td>*******************</td>
+                    }
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="lead">Vous n'êtes pas admin, vous ne pouvez pas voir les utilisateurs</p>
+    }
+    <p>J'ai découvert comment on upload un affiche des fichiers !!!!!!</p>
+
+    <img src="/File/ReadFile?filename=@ViewBag.Picture"/>
+</div>

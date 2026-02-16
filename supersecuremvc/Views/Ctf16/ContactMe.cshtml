@@ -1,0 +1,59 @@
+@model ContactMeModel
+@{
+    ViewData["Title"] = "CTF 13";
+}
+<style>
+    hr.solid {
+        border-top: 3px solid #bbb;
+    }
+
+    postDiv {
+        margin: 10px;
+        padding: 10px;
+        border: 1px solid black;
+    }
+</style>
+<div class="text-center">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    @* @if (Model.Id == 0) *@
+                    @* { *@
+                    @* <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="CreateAccount">CreateAccount</a></li> *@
+                    @* <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="Index">Login</a></li> *@
+                    @* } *@
+                    @* @if (Model.Id != 0) *@
+                    @* { *@
+                    @* } *@
+                    <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="ContactMe">ContactMe</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="Profile">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="SuperSecurePage">SuperSecurePage</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="Logout">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <form id="pictureForm" asp-action="ContactMe" asp-controller="Ctf16">
+        <div>
+            <div>
+                <label asp-for="Email"></label>
+                <input asp-for="Email"/>
+                <span asp-validation-for="Email"></span>
+            </div>
+            <div>
+                <label asp-for="Subject"></label>
+                <input asp-for="Subject"/>
+                <span asp-validation-for="Subject"></span>
+            </div>
+            <div>
+                <label asp-for="Message"></label>
+                <textarea asp-for="Message"></textarea>
+                <span asp-validation-for="Message"></span>
+            </div>
+        </div>
+        <div>
+            <input type="submit" value="Save"/>
+        </div>
+    </form>
+</div>

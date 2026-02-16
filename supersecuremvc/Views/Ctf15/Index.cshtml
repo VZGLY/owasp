@@ -1,0 +1,71 @@
+@model Ctf14ViewModel
+@{
+    ViewData["Title"] = "CTF 13";
+}
+<style>
+    hr.solid {
+        border-top: 3px solid #bbb;
+    }
+
+    postDiv {
+        margin: 10px;
+        padding: 10px;
+        border: 1px solid black;
+    }
+</style>
+<div class="text-center">
+    <h1 class="display-4">CTF 15</h1>
+
+    <p class="lead">Cette partie est strictement réservée à l'admin.</p>
+
+    <form asp-action="Index" asp-controller="Ctf15" method="post">
+        <div>
+            <div>
+                <label asp-for="Username"></label>
+                <input asp-for="Username"/>
+                <span asp-validation-for="Username"></span>
+            </div>
+            <div>
+                <label asp-for="Password"></label>
+                <input asp-for="Password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+
+    <div>
+        @if (Model.IsAdmin)
+        {
+            <p class="lead">C'est bon d'être en sécurité, vous êtes admin !</p>
+            <p>Si le prochain exercice n'apparait pas vérifiez que le flag suivant est dans les cookies : @Model.Flag</p>
+        }
+    </div>
+    <hr class="solid">
+    <div id="posts" class="postDiv">
+
+    </div>
+    <p>
+        Il y avait un petit problème de sécurité avec les posts, j'ai corrigé ça dans ce chat!!<br/>
+        Il n'y a pas d'historique, donc c'est normal que vous ne pouvez pas voir les anciens posts.
+    </p>
+    <form id="pictureForm">
+        <div>
+            <div>
+                <label>Title</label>
+                <input type="text"/>
+            </div>
+            <div>
+                <label>Post</label>
+                <textarea></textarea>
+            </div>
+        </div>
+    </form>
+    <button type="button" value="Save" onclick="addPost()">Sauvez</button>
+</div>
+
+<script defer>
+    getPosts();
+</script>

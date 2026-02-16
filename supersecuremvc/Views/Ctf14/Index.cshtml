@@ -1,0 +1,121 @@
+@model Ctf14ViewModel
+@{
+    ViewData["Title"] = "CTF 13";
+}
+<style>
+    hr.solid {
+        border-top: 3px solid #bbb;
+    }
+
+    postDiv {
+        margin: 10px;
+        padding: 10px;
+        border: 1px solid black;
+    }
+</style>
+<div class="text-center">
+    <h1 class="display-4">CTF 14</h1>
+
+    <p class="lead">Cette partie est strictement réservée à l'admin.</p>
+
+    <form asp-action="Index" asp-controller="Ctf14" method="post">
+        <div>
+            <div>
+                <label asp-for="Username"></label>
+                <input asp-for="Username"/>
+                <span asp-validation-for="Username"></span>
+            </div>
+            <div>
+                <label asp-for="Password"></label>
+                <input asp-for="Password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+
+    <div>
+        @if (Model.IsAdmin)
+        {
+            <p class="lead">C'est bon d'être en sécurité, vous êtes admin !</p>
+            <p>Si le prochain exercice n'apparait pas vérifiez que le flag suivant est dans les cookies : @Model.Flag</p>
+        }
+    </div>
+    <hr class="solid">
+    <p>
+        J'ai rajouté la possibilité de poster des messages, c'est cool non ?!
+    </p>
+    <div id="posts" class="postDiv">
+        @foreach (var post in Model.Posts)
+        {
+            <div>
+                <h3>@post.Title</h3>
+                <small>@post.Author</small>
+                <p>@Html.Raw(post.Content)</p>
+            </div>
+        }
+
+    </div>
+    <form id="pictureForm" asp-action="PostMessage" asp-controller="Ctf14">
+        <div>
+            <div>
+                <label asp-for="Title"></label>
+                <input asp-for="Title"/>
+                <span asp-validation-for="Title"></span>
+            </div>
+            <div>
+                <label asp-for="Message"></label>
+                <textarea asp-for="Message"></textarea>
+                <span asp-validation-for="Message"></span>
+            </div>
+        </div>
+        <div>
+            <input type="submit" value="Save"/>
+        </div>
+    </form>
+</div>
+
+<script defer>
+    const addPost = () => {
+        const postForm = document.forms["pictureForm"];
+        const title = postForm.elements[0].value;
+        const post = postForm.elements[1].value;
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "/Post/AddPost/", true);
+        xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                getPosts();
+            } else {
+                console.log("An error occurred while adding the picture.");
+            }
+            getPosts();
+        };
+        xhr.send(JSON.stringify({ title: title, content: post }));
+    };
+
+    const getPosts = () => {
+        const postsContainer = document.getElementById("posts");
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "/Post/GetPosts/", true);
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                var posts = JSON.parse(xhr.responseText);
+                postsContainer.innerHTML = "";
+                posts.forEach(function (post) {
+                    let element = document.createElement("div");
+                    element.innerHTML = `<h3>${post.title}</h3><small>${post.author}</small><p>${post.content}</p>`;
+
+                    postsContainer.appendChild(element);
+                });
+            } else {
+                console.log("An error occurred while getting the pictures.");
+            }
+        };
+        xhr.send();
+    };
+
+    getPosts();
+</script>

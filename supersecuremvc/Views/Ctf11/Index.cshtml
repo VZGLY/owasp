@@ -1,0 +1,30 @@
+@model UserLoginModel
+@{
+    ViewData["Title"] = "CTF 11";
+}
+
+<div class="text-center">
+    <h1 class="display-4">CTF 11</h1>
+
+    <p class="lead">Vous pouvez vous connecter avec guest : guest</p>
+    <p>Bon cette fois c'est la bonne ! Je crois que c'est enfin sécurisé !</p>
+    <!-- Vous trouverez de quoi vous aider à l'url http://localhost:5184/File/ReadUtilsFile?filename=jwtutils.tar.gz -->
+
+    <form asp-action="Index" asp-controller="Ctf11" method="post">
+        <div>
+            <div>
+                <label asp-for="Username"></label>
+                <input asp-for="Username"/>
+                <span asp-validation-for="Username"></span>
+            </div>
+            <div>
+                <label asp-for="Password"></label>
+                <input asp-for="Password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+</div>

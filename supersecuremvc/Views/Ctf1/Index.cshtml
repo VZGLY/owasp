@@ -1,0 +1,29 @@
+@model UserLoginModel
+@{
+    ViewData["Title"] = "CTF 1";
+}
+
+<div class="text-center">
+    <h1 class="display-4">CTF 1</h1>
+
+    <p class="lead">Bienvenue sur mon site, connectez-vous pour avoir accès à tout !</p>
+    <p>Si vous n'avez pas de compte vous pouvez utiliser guest avec le mot de passe guest</p>
+
+    <form asp-action="Index" asp-controller="Ctf1" method="post">
+        <div>
+            <div>
+                <label asp-for="Username"></label>
+                <input asp-for="Username"/>
+                <span asp-validation-for="Username"></span>
+            </div>
+            <div>
+                <label asp-for="Password"></label>
+                <input asp-for="Password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+</div>

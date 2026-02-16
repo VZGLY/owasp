@@ -1,0 +1,43 @@
+@model Ctf1ViewModel
+@{
+    ViewData["Title"] = "Super Secure Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">CTF 9</h1>
+    <!-- Vous trouverez de quoi vous aider à l'url http://localhost:5184/File/ReadUtilsFile?filename=jwtutils.tar.gz -->
+
+    @if (Model.IsAdmin)
+    {
+        <p class="lead">C'est bon d'être en sécurité, vous êtes admin et vous avez les bons headers!</p>
+        <p>Si le prochain exercice n'apparait pas vérifiez que le flag suivant est dans les cookies : @Model.Flag</p>
+    } else
+    {
+        <p>Mes JWT sont vraiment top maintenant. </p>
+    }
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Username</th>
+            @if (Model.IsAdmin)
+            {
+                <th>Password</th>
+            }
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>@user.Id</td>
+                <td>@user.Username</td>
+                @if (Model.IsAdmin)
+                {
+                    <td>*******************</td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

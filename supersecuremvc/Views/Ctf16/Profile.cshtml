@@ -1,0 +1,63 @@
+@model UserModel
+@{
+    ViewData["Title"] = "CTF 16";
+}
+
+<div class="text-center">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    @if (Model.Id == 0)
+                    {
+                        <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="CreateAccount">CreateAccount</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="Index">Login</a></li>
+                    }
+                    @if (Model.Id != 0)
+                    {
+                        <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="ContactMe">ContactMe</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="Profile">Profile</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="SuperSecurePage">SuperSecurePage</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Ctf16" asp-action="Logout">Logout</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <h1 class="display-4">Profile</h1>
+    <!-- N'oubliez pas que vous avez votre site /Ctf16/HackerDotCom pour vous aider à résoudre les challenges -->
+
+    <form asp-action="Profile" asp-controller="Ctf16" method="post">
+        <div>
+            <div>
+                <input asp-for="Id" type="number" hidden="true"/>
+                <input asp-for="Roles" type="text" hidden="true"/>
+            </div>
+            <div>
+                <label asp-for="Username"></label>
+                <input asp-for="Username"/>
+                <span asp-validation-for="Username"></span>
+            </div>
+            <div>
+                <label asp-for="Password"></label>
+                <input asp-for="Password"/>
+                <span asp-validation-for="Password"></span>
+            </div>
+            <div>
+                <label asp-for="Active"></label>
+                @if (Model.Roles.Contains("ROLE_ADMIN"))
+                {
+                    <input asp-for="Active" type="checkbox"/>
+                }
+                else
+                {
+                    <input asp-for="Active" type="checkbox" disabled="true"/>
+                }
+                <span asp-validation-for="Active"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+</div>

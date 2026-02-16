@@ -1,0 +1,59 @@
+@model Ctf1ViewModel
+@{
+    ViewData["Title"] = "Super Secure Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">CTF 11</h1>
+    <!-- Vous trouverez de quoi vous aider à l'url http://localhost:5184/File/ReadUtilsFile?filename=jwtutils.tar.gz -->
+
+    @if (Model.IsAdmin)
+    {
+        <p class="lead">C'est bon d'être en sécurité, vous êtes admin et vous avez les bons headers!</p>
+        <p>Si le prochain exercice n'apparait pas vérifiez que le flag suivant est dans les cookies : @Model.Flag</p>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Id</th>
+                <th>Username</th>
+                @if (Model.IsAdmin)
+                {
+                    <th>Password</th>
+                }
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.Username</td>
+                    @if (Model.IsAdmin)
+                    {
+                        <td>*******************</td>
+                    }
+                </tr>
+            }
+            </tbody>
+        </table>
+    } else
+    {
+        <p>Bon j'ai compris qu'il ne faut pas mettre ses clé n'importe où.</p>
+        <p>Par contre un dev m'a demandé s'il pouvait avoir accès à la clé publique.</p>
+        <p>Je vois pas trop ce qu'il peut en faire elle est publique après tout...</p>
+        <p>
+            -----BEGIN PUBLIC KEY-----<br />
+            MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx0TKr4k1LxFGcTz/TNv/<br />
+            So2p2aN6KbAtW7j4tbPuwq60yfYl0eLj68eVP37mngf7wnaCr/4cZsrFlYGj2lod<br />
+            KqBebsN/CuGDT/5w4hV9WByCLYPAk+S6034KuQyBOd81xF0u/RxrYCdVa6GIQHx4<br />
+            X9HSApnyZLRoTrEx+32TW8xsr3O219XQNd0dlSXexoxNoAwpewbjgsVbZ7/nFxt9<br />
+            zGqWIhID169b2jbujH7GI+aaE501qvpihSgZpBPGIg/m5Cne79AD9ucZPXVp1XTf<br />
+            lhXYoS8jILpl5+6WGJ/FArc3sHPZu4OABWbULp0/3timAIrrWEVASUzIa768mv27<br />
+            BQIDAQAB<br />
+            -----END PUBLIC KEY-----<br />
+        </p>
+    }
+
+    @* <img src="/File/ReadFile?filename=@ViewBag.Picture"/> *@
+</div>

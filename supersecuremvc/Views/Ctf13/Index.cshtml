@@ -1,0 +1,74 @@
+@model Ctf12ViewModel
+@{
+    ViewData["Title"] = "CTF 13";
+}
+
+<div class="text-center">
+    <h1 class="display-4">CTF 13</h1>
+
+    <p class="lead">Cette partie est strictement réservée à l'admin.</p>
+
+    <form asp-action="Index" asp-controller="Ctf13" method="post">
+        <div>
+            <div>
+                <label asp-for="LoginModel.Username"></label>
+                <input asp-for="LoginModel.Username"/>
+                <span asp-validation-for="LoginModel.Username"></span>
+            </div>
+            <div>
+                <label asp-for="LoginModel.Password"></label>
+                <input asp-for="LoginModel.Password" />
+                <span asp-validation-for="LoginModel.Password"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+
+    <p>Bon la fois passée il y avait une petite faille de sécurité, elle est fixée, il ne peut plus rien arriver !!</p>
+    <form asp-action="CommandIndex" asp-controller="Ctf13" method="post">
+        <div>
+            <div>
+                <label asp-for="CommandModel.Command"></label>
+                <input asp-for="CommandModel.Command"/>
+                <span asp-validation-for="CommandModel.Command"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+    <p>@ViewBag.Output</p>
+
+    <p>J'ai aussi rajouter une gallerie photo, si vous voulez me partager vos plus beaux memes de chats !</p>
+    <form id="pictureForm">
+        <div>
+            <div>
+                <label asp-for="FileUploadModel.File"></label>
+                <input asp-for="FileUploadModel.File" type="file"/>
+                <span asp-validation-for="FileUploadModel.File"></span>
+            </div>
+            <div>
+            </div>
+        </div>
+    </form>
+    <button type="button" value="Save" onclick="upload()">Sauvez (willy ^^)</button>
+    <div id="pictures">
+
+    </div>
+</div>
+
+<script defer>
+    const pictures = document.getElementById('pictures');
+    getAllPictures(pictures);
+
+    const upload = () => {
+        // get the pucture form and get the file
+        const form = document.getElementById('pictureForm');
+        let file = form.elements[0].files[0];
+        uploadFile(file, () => {
+            getAllPictures(pictures);
+        });
+    }
+</script>

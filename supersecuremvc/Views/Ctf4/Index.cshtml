@@ -1,0 +1,43 @@
+@model CommandModel
+@{
+    ViewData["Title"] = "CTF 4";
+}
+
+<div class="text-center">
+    <h1 class="display-4">CTF 4</h1>
+
+    <p class="lead">Cette partie est strictement réservée à l'admin.</p>
+
+    <form asp-action="Index" asp-controller="Ctf4" method="post">
+        <div>
+            <div>
+                <label asp-for="Username"></label>
+                <input asp-for="Username"/>
+                <span asp-validation-for="Username"></span>
+            </div>
+            <div>
+                <label asp-for="Password"></label>
+                <input asp-for="Password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+
+    <p>Par contre j'ai fais ça, je sais pas à quoi ça peut servir mais c'est chouette.</p>
+    <form asp-action="CommandIndex" asp-controller="Ctf4" method="post">
+        <div>
+            <div>
+                <label asp-for="Command"></label>
+                <input asp-for="Command"/>
+                <span asp-validation-for="Command"></span>
+            </div>
+            <div>
+                <input type="submit" value="Save"/>
+            </div>
+        </div>
+    </form>
+    <p>@ViewBag.Output</p>
+</div>

@@ -1,0 +1,45 @@
+@model PostModel
+@{
+ViewData["Title"] = "CTF 13";
+}
+<style>
+    hr.solid {
+        border-top: 3px solid #bbb;
+    }
+
+    postDiv {
+        margin: 10px;
+        padding: 10px;
+        border: 1px solid black;
+    }
+</style>
+<div class="text-center">
+    <div id="posts" class="postDiv">
+        @foreach (var post in Model.Posts)
+        {
+        <div>
+            <h3>@post.Title</h3>
+            <small>@post.Author</small>
+            <p>@Html.Raw(post.Content)</p>
+        </div>
+        }
+
+    </div>
+    <form id="pictureForm" asp-action="HackerDotCom" asp-controller="Ctf16">
+        <div>
+            <div>
+                <label asp-for="Title"></label>
+                <input asp-for="Title"/>
+                <span asp-validation-for="Title"></span>
+            </div>
+            <div>
+                <label asp-for="Content"></label>
+                <textarea asp-for="Content"></textarea>
+                <span asp-validation-for="Content"></span>
+            </div>
+        </div>
+        <div>
+            <input type="submit" value="Save"/>
+        </div>
+    </form>
+</div>
